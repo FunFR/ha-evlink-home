@@ -1,6 +1,8 @@
 name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 prerelease: false
+# Count automatic pre-releases, so the next draft does not reuse their version.
+include-pre-releases: true
 
 autolabeler:
   - label: "feature"

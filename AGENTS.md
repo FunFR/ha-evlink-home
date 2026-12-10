@@ -20,7 +20,8 @@ Recorded answers cannot see a change on the cloud side, so before a release, smo
 ## Releases
 
 - A commit is breaking (`!`) only when it breaks an existing installation: an entity or `unique_id` removed or renamed, the domain changed, or a configuration step changed. release-drafter turns it into a major version.
-- A fix for a bug a user reported ships as a pre-release, promoted to latest once the reporter confirms it on their Wallbox. HACS and the Marketplace offer pre-releases only to users who opt in.
+- The `Auto release` workflow runs every Monday. A draft that changes `custom_components/` with fixes only ships as a pre-release; changes elsewhere (tests, CI, dev dependencies) never ship, since users would get the same zip. A draft with a `feat` or breaking change stays a manual publish. Run the workflow by hand, dry run unchecked, for an urgent fix.
+- An automatic pre-release becomes latest after a week, unless an open issue was created or updated since its publication: it then waits for that issue to be closed. For a fix a user reported, point them to the pre-release on their issue and keep it open until they confirm it on their Wallbox. HACS and the Marketplace offer pre-releases only to users who opt in.
 
 ## Maintenance
 
