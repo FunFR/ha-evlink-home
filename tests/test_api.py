@@ -10,7 +10,7 @@ import aiohttp
 import pytest
 from aioresponses import CallbackResult, aioresponses
 from freezegun.api import FrozenDateTimeFactory
-from pytest_homeassistant_custom_component.common import load_fixture
+from pytest_homeassistant.common import load_fixture
 from yarl import URL
 
 from custom_components.evlink_home.api import (

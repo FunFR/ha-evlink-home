@@ -9,7 +9,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "pytest-homeassistant-custom-component>=0.13.375",
+    "pytest-homeassistant>=2026.11.0",
     "aioresponses>=0.7.9",
     "pytest-cov>=7.1.0",
     "ruff>=0.16.0",
@@ -40,7 +40,7 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["."]
-addopts = "--cov=custom_components.evlink_home --cov-report=term-missing --cov-report=xml"
+addopts = "-p no:respx --cov=custom_components.evlink_home --cov-report=term-missing --cov-report=xml"
 
 [tool.coverage.run]
 source = ["custom_components/evlink_home"]

@@ -11,15 +11,13 @@ from aioresponses import aioresponses
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry, load_fixture
-from pytest_homeassistant_custom_component.syrupy import HomeAssistantSnapshotExtension
+from pytest_homeassistant.common import MockConfigEntry, load_fixture
+from pytest_homeassistant.syrupy import HomeAssistantSnapshotExtension
 from syrupy.assertion import SnapshotAssertion
 
 from custom_components.evlink_home.const import DOMAIN
 
 from .common import ACCOUNT_ID, DEVICES_URL, LOGIN_URL, login_body
-
-pytest_plugins = "pytest_homeassistant_custom_component"
 
 # aiohttp 3.14 made ``stream_writer`` a required keyword-only argument of
 # ``ClientResponse.__init__``, and aioresponses 0.7.9 builds its mocked responses
@@ -46,13 +44,6 @@ if "stream_writer" in inspect.signature(_response_init).parameters:
 def snapshot(snapshot: SnapshotAssertion) -> SnapshotAssertion:
     """Return the snapshot assertion with the Home Assistant extension."""
     return snapshot.use_extension(HomeAssistantSnapshotExtension)
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(
-    enable_custom_integrations: None,
-) -> Generator[None]:
-    yield
 
 
 @pytest.fixture
