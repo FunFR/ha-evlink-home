@@ -7,7 +7,7 @@ from aioresponses import aioresponses
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, State
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     load_fixture,
     mock_restore_cache_with_extra_data,
