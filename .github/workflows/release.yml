@@ -4,6 +4,11 @@ on:
   release:
     types:
       - published
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -14,26 +19,19 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ env.TAG }}
           persist-credentials: false
 
-      - name: Extract version from tag
-        id: version
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          VERSION="${TAG#v}"
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-
       - name: Inject version into manifest.json
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
         run: |
           cd custom_components/evlink_home
-          jq --arg v "$VERSION" '.version = $v' manifest.json > manifest.tmp
+          jq --arg v "${TAG#v}" '.version = $v' manifest.json > manifest.tmp
           mv manifest.tmp manifest.json
 
       - name: Build zip
@@ -45,5 +43,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" evlink_home.zip --clobber
