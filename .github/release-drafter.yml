@@ -4,53 +4,26 @@ prerelease: false
 # Count automatic pre-releases, so the next draft does not reuse their version.
 include-pre-releases: true
 
-autolabeler:
-  - label: "feature"
-    title:
-      - "/^feat(\\(.+\\))?:/i"
-  - label: "bug"
-    title:
-      - "/^fix(\\(.+\\))?:/i"
-  - label: "breaking"
-    title:
-      - "/^\\w+(\\(.+\\))?!:/i"
-  - label: "chore"
-    title:
-      - "/^(chore|docs|style|test|build)(\\(.+\\))?:/i"
-  - label: "ci"
-    title:
-      - "/^ci(\\(.+\\))?:/i"
-  - label: "refactor"
-    title:
-      - "/^(refactor|perf)(\\(.+\\))?:/i"
-  - label: "dependencies"
-    branch:
-      - "/^renovate\\//i"
-
+# Sorted on the conventional PR title, not on labels: labelling a pull request
+# from a fork needs pull_request_target, which GitHub blocks by default on public
+# repositories.
 categories:
   - title: "💥 Breaking Changes"
     semver-increment: major
+    exclusive: true
     when:
-      labels:
-        - "breaking"
+      conventional:
+        breaking: true
   - title: "🚀 Features"
     semver-increment: minor
     when:
-      labels:
-        - "feature"
-        - "enhancement"
+      conventional:
+        type: "feat"
   - title: "🐛 Bug Fixes"
     when:
-      labels:
-        - "bug"
-        - "fix"
+      conventional:
+        type: "fix"
   - title: "🧰 Maintenance"
-    when:
-      labels:
-        - "chore"
-        - "ci"
-        - "dependencies"
-        - "refactor"
     collapse-after: 5
 
 change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) @$CHANGE_AUTHOR"
@@ -61,6 +34,7 @@ exclude-contributors:
   - "renovate"
   - "github-actions"
   - "cursoragent"
+  - "claude"
 no-contributors-template: "_No external contributions in this release._"
 
 template: |
