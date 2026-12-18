@@ -29,22 +29,28 @@ autolabeler:
 
 categories:
   - title: "💥 Breaking Changes"
-    labels:
-      - "breaking"
+    semver-increment: major
+    when:
+      labels:
+        - "breaking"
   - title: "🚀 Features"
-    labels:
-      - "feature"
-      - "enhancement"
+    semver-increment: minor
+    when:
+      labels:
+        - "feature"
+        - "enhancement"
   - title: "🐛 Bug Fixes"
-    labels:
-      - "bug"
-      - "fix"
+    when:
+      labels:
+        - "bug"
+        - "fix"
   - title: "🧰 Maintenance"
-    labels:
-      - "chore"
-      - "ci"
-      - "dependencies"
-      - "refactor"
+    when:
+      labels:
+        - "chore"
+        - "ci"
+        - "dependencies"
+        - "refactor"
     collapse-after: 5
 
 change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) @$CHANGE_AUTHOR"
@@ -56,24 +62,6 @@ exclude-contributors:
   - "github-actions"
   - "cursoragent"
 no-contributors-template: "_No external contributions in this release._"
-
-version-resolver:
-  major:
-    labels:
-      - "breaking"
-  minor:
-    labels:
-      - "feature"
-      - "enhancement"
-  patch:
-    labels:
-      - "bug"
-      - "fix"
-      - "chore"
-      - "ci"
-      - "dependencies"
-      - "refactor"
-  default: patch
 
 template: |
   ## What's Changed
