@@ -41,6 +41,8 @@ jobs:
           uv export --only-group dev --no-hashes --no-emit-project -o requirements-audit.txt
           audit() { uv run --frozen pip-audit -r requirements-audit.txt --disable-pip --no-deps "$@"; }
           report="$(audit --format json || true)"
+          # No report means pip-audit itself failed: stop before calling every id stale.
+          jq -e .dependencies <<<"$report" >/dev/null
           stale=0
           ignore=()
           for id in $KNOWN; do
