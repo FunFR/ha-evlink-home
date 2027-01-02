@@ -3,11 +3,10 @@ name: Audit
 # Not run on pull requests: a vulnerability in a version Home Assistant pins
 # can only wait for its upstream fix and must not hold dependency updates.
 # A workflow of its own keeps the Test badge about the tests.
+# Weekly only: while such a fix is pending, every run fails again and sends a mail.
 on:
-  push:
-    branches: [ main ]
   schedule:
-    - cron: '0 5 * * *'
+    - cron: '0 5 * * 1'
   workflow_dispatch:
 
 permissions:
